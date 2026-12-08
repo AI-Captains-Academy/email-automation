@@ -28,9 +28,9 @@ Follow the Context Engineering rules in CLAUDE.md:
 
 ### Phase 1: Input & Planning
 
-1. Read `config/member-profile.md` for member branding, niche, and preferences
+1. Read `config/member-profile.md` for member branding and niche
    - **Check if profile is populated**: Look for non-empty values in "Your name", "Business name", and "Email" fields.
-   - If blank: warn the user — "Your member profile is empty. The cover letter will have placeholder sign-off fields. Run `/setup` to fill it in, or continue and fill them manually later." Then ask: "Continue anyway?"
+   - If the file is missing or blank: warn the user — "Your member profile is empty. The cover letter will have placeholder sign-off fields. Run `/setup` to fill it in, or continue and fill them manually later." Then ask: "Continue anyway?"
 2. Collect client details (from $ARGUMENTS or by asking)
 3. Create a URL-safe client slug from the client name (lowercase, hyphens, no special chars)
 4. Create output directory structure:
@@ -71,6 +71,17 @@ Follow the Context Engineering rules in CLAUDE.md:
    ```
 
 ### Phase 2: Research (2 agents in parallel)
+
+**Check for an earlier run**: Check if all three of these files exist from an earlier run for this client:
+- `output/<client-slug>/research/business-brief.md`
+- `output/<client-slug>/research/voice-profile.md`
+- `output/<client-slug>/strategy/email-strategy.md`
+
+If all three exist, ask the user: "I found research and strategy from an earlier run for this client. Reuse them, or redo them?"
+- **Reuse**: skip Phase 2 and Phase 3. Go straight to the Mode Branch.
+- **Redo**: continue below. The new files replace the old ones.
+
+If any of the three is missing, continue below without asking.
 
 **Before spawning**: Check if `config/voices/<client-slug>/voice-profile.md` exists. This is a pre-built voice profile from `/voice`.
 
@@ -771,7 +782,7 @@ Date: [today]
 
 ## Upgrade to Full Mode
 
-Run `/build-emails` again in full mode to generate the complete system:
+Run `/build-emails` again in full mode, with the same client name, to generate the complete system:
 - Welcome sequence (5-7 emails)
 - Nurture sequence (8-12 emails)
 - Re-engagement sequence
@@ -798,7 +809,7 @@ Research preserved for full mode:
 Next steps:
 1. Review the welcome sequence sample -- are the emails specific to their business?
 2. Send the cold email with the audit snapshot and sample attached
-3. If they respond, run /build-emails in full mode for the complete system
+3. If they respond, run /build-emails in full mode, with the same client name, for the complete system
 ```
 
 **L7.** STOP -- do NOT continue to Phase 4 or beyond.
@@ -867,7 +878,7 @@ Platform: [email platform from plan]
 ```
 Full email system complete for [Client Name].
 
-13 deliverables generated:
+14 deliverables generated:
 - 3 email sequences (welcome, nurture, re-engagement)
 - 3 campaign frameworks (launch, flash sale, seasonal)
 - 2 templates (newsletter, subject line swipe)
@@ -877,6 +888,6 @@ Full email system complete for [Client Name].
 
 Next steps:
 1. Review the cover letter and customize the subject line choice
-2. Send the audit + welcome sequence sample as proof of work
+2. Send the cover letter with the welcome sequence as proof of work
 3. When they say yes, deliver the full package and walk them through platform setup
 ```

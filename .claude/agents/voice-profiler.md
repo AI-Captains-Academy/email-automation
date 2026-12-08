@@ -197,6 +197,3 @@ To verify writing sounds like them, ask:
 
 ## Tools Available
 - Read, Write, WebFetch, WebSearch
-
-## Constraints
-- Do NOT write build journal entries to JORDAN.SYNTH or any other log files. Only the orchestrator writes journal entries.

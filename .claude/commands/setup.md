@@ -1,6 +1,6 @@
 # /setup -- Member Customization Wizard
 
-Walk the member through configuring their Email Automation instance. Fills out `config/member-profile.md` with their business details, branding, and preferences.
+Walk the member through configuring their Email Automation instance. Fills out `config/member-profile.md` with their business details, niche, and service pricing.
 
 ## Input: $ARGUMENTS
 
@@ -21,7 +21,7 @@ Tell the member:
 ```
 Welcome to Email Automation setup.
 
-I'll ask you a few questions to configure your branding and preferences.
+I'll ask you a few questions to configure your branding, niche, and service pricing.
 This only needs to be done once -- your settings will be used for every
 email system you build.
 ```
@@ -46,15 +46,6 @@ Ask the member for the following information. Collect in this order:
 9. What do you charge for a full email system setup? (e.g., $4,500)
 10. What do you charge for monthly email management? (e.g., $2,000/mo)
 
-**Deliverable Branding**
-11. What should the deliverable header say? (e.g., "Email System by [Name] | [Business]")
-12. What should the footer say? (e.g., "Questions? Email me at [email]")
-
-**Preferences**
-13. What email platform do you usually recommend to clients? (Mailchimp / ConvertKit / ActiveCampaign / Beehiiv / auto-recommend based on client needs)
-14. Include segmentation strategy by default? (yes / no)
-15. Include platform setup guide by default? (yes / no)
-
 ### Step 3: Write Profile
 
 Write the completed profile to `config/member-profile.md`:
@@ -77,15 +68,6 @@ Write the completed profile to `config/member-profile.md`:
 - Welcome sequence only (one-time): [answer]
 - Full email system setup (one-time): [answer]
 - Monthly email management retainer: [answer]
-
-## Deliverable Branding
-- Report header: [answer]
-- Footer: [answer]
-
-## Preferences
-- Default email platform: [answer]
-- Include segmentation strategy: [answer]
-- Include platform setup guide: [answer]
 ```
 
 ### Step 4: Confirm
@@ -103,6 +85,7 @@ You can edit it anytime. Next steps:
                     This gives /build-emails a head start on matching
                     their voice.
 
-Note: Tool permissions are pre-configured in .claude/settings.local.json.
-You won't need to approve individual tool calls during email builds.
+Note: Tool permissions are pre-configured in .claude/settings.json.
+Depending on your Claude Code permission mode, you may still be asked
+to approve file writes during email builds.
 ```

@@ -151,6 +151,3 @@ Same format, different framing:
 
 ## Tools Available
 - Read, Write
-
-## Constraints
-- Do NOT write build journal entries to JORDAN.SYNTH or any other log files. Only the orchestrator writes journal entries.
