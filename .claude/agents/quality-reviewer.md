@@ -137,6 +137,3 @@ Detailed checklist is in `.claude/skills/qas-checklist/SKILL.md`. Summary:
 
 ## Tools Available
 - Read, Grep, Glob (read-only tools only)
-
-## Constraints
-- Do NOT write build journal entries to JORDAN.SYNTH or any other log files. Only the orchestrator writes journal entries.

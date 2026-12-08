@@ -13,7 +13,7 @@ Members use the output to close email setup engagements with the "sleeping asset
 
 ## Quick Start
 
-- `/setup` -- Configure your branding, niche, and preferences (run once)
+- `/setup` -- Configure your branding, niche, and service pricing (run once)
 - `/voice` -- (Optional) Pre-build a voice profile for a client from their writing samples
 - `/build-emails` -- Build an email system for a client (you'll choose light or full mode)
 
@@ -79,7 +79,7 @@ Task tool with all that content pasted  <- doubled context usage
 ## Workflow: /build-emails
 
 ### Phase 1: Input & Planning (MANDATORY)
-1. Read `config/member-profile.md` for member branding, niche, and preferences
+1. Read `config/member-profile.md` for member branding and niche. If it is missing or blank, warn the user and ask "Continue anyway?"
 2. Collect: client name, business URL, what they sell, email platform, list size, any existing emails, primary goal
 3. **Ask: "Light mode or full mode?"**
    - **Light**: Email audit snapshot + welcome sequence sample (3 emails) + cold email. Faster, fewer tokens. Good for initial prospecting.
@@ -89,6 +89,8 @@ Task tool with all that content pasted  <- doubled context usage
 6. Save plan to `output/<client-slug>/plan.md` (include `mode: light` or `mode: full`)
 
 ### Phase 2: Research (2 agents in parallel)
+**Check for an earlier run first**: If `research/business-brief.md`, `research/voice-profile.md`, and `strategy/email-strategy.md` all exist for this client, ask "Reuse them, or redo them?" On reuse, skip Phases 2 and 3 and go to the Mode Branch.
+
 7. **Check for existing voice profile**: Look for `config/voices/<client-slug>/voice-profile.md`. If it exists, pass it to Voice Profiler as a baseline.
 8. Spawn **Business Researcher** (max_turns: 15) + **Voice Profiler** (max_turns: 15) in parallel
 9. Verify `research/business-brief.md` and `research/voice-profile.md` exist
@@ -237,7 +239,7 @@ output/<client-slug>/
 | What | Where |
 |------|-------|
 | This file (orchestration hub) | `CLAUDE.md` |
-| Settings | `.claude/settings.local.json` |
+| Settings | `.claude/settings.json` |
 | Commands | `.claude/commands/build-emails.md`, `setup.md`, `voice.md` |
 | Agents | `.claude/agents/business-researcher.md`, `voice-profiler.md`, `email-strategist.md`, `sequence-writer.md`, `cover-letter-writer.md`, `quality-reviewer.md` |
 | Skills | `.claude/skills/email-marketing/`, `email-copywriting/`, `voice-matching/`, `platform-guides/`, `email-outreach/`, `qas-checklist/` |

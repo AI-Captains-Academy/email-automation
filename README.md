@@ -14,7 +14,22 @@ Email is still the highest-ROI marketing channel ($36-42 per $1 spent). But only
 
 They see their own words in a professional welcome sequence they didn't have to write. The value is immediate and obvious.
 
+## Requirements
+
+- [Claude Code](https://code.claude.com/docs/en/setup) CLI installed and configured
+- [Git](https://git-scm.com/downloads), to copy the rig
+
 ## Quick Start
+
+Copy the rig and open it in Claude Code:
+
+```bash
+git clone https://github.com/AI-Captains-Academy/email-automation.git
+cd email-automation
+claude
+```
+
+Then:
 
 ```
 /setup       -- Configure your branding, niche, and service pricing (run once)
@@ -68,7 +83,7 @@ email-automation/
   CLAUDE.md                     -- Orchestration hub
   README.md                     -- This file
   .claude/
-    settings.local.json         -- Pre-configured permissions
+    settings.json               -- Pre-configured permissions
     commands/
       setup.md                  -- /setup wizard
       voice.md                  -- /voice command
@@ -88,7 +103,11 @@ email-automation/
       email-outreach/           -- Sleeping asset sales motion, cold email framework
       qas-checklist/            -- Quality review criteria (QAS only)
   config/
-    member-profile.md           -- Your branding and preferences
+    member-profile.md           -- Your branding, niche, and service pricing (made by /setup)
     voices/                     -- Saved voice profiles per client
   output/                       -- Client project outputs
 ```
+
+## Credits
+
+Inspired by the [safe-agentic-workflow](https://github.com/bybren-llc/safe-agentic-workflow) pattern by Bybren LLC.

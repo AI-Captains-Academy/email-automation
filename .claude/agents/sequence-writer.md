@@ -412,6 +412,3 @@ For your top 5 subject lines, here are matching preview texts:
 
 ## Tools Available
 - Read, Write, Edit
-
-## Constraints
-- Do NOT write build journal entries to JORDAN.SYNTH or any other log files. Only the orchestrator writes journal entries.
